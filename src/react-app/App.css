@@ -1,45 +1,64 @@
-#root {
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 2rem;
-	text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap');
+
+:root {
+  --bg: #12161f;
+  --text: #e8ecf4;
+  --muted: #98a2b8;
+  --line: #2a3142;
+  --accent: #8fb4ff;
+  color-scheme: dark;
 }
 
-.logo {
-	height: 6em;
-	padding: 1.5em;
-	will-change: filter;
-	transition: filter 300ms;
-}
-.logo:hover {
-	filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-	filter: drop-shadow(0 0 2em #61dafbaa);
-}
-.logo.cloudflare:hover {
-	filter: drop-shadow(0 0 2em #f6821faa);
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 'Bricolage Grotesque', system-ui, sans-serif;
 }
 
-@keyframes logo-spin {
-	from {
-		transform: rotate(0deg);
-	}
-	to {
-		transform: rotate(360deg);
-	}
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.page {
+  min-height: 100vh;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	a:nth-of-type(2) .logo {
-		animation: logo-spin infinite 20s linear;
-	}
+header { display: flex; justify-content: space-between; }
+
+main { flex: 1; padding: 6rem 0 3rem; }
+
+h1 {
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  line-height: 1.1;
+  max-width: 16ch;
 }
 
-.card {
-	padding: 2em;
+.intro { color: var(--muted); max-width: 45ch; margin: 1.25rem 0 2rem; }
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.7rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.read-the-docs {
-	color: #888;
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
+  margin-top: 6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
 }
+
+dt { font-weight: 700; }
+dd, footer { color: var(--muted); }
