@@ -2,10 +2,10 @@ import './App.css'
 
 // Change these to match your site
 const site = {
-  name: 'My site',
+  name: 'flrn',
   headline: 'Something useful is being built here.',
   intro: 'A short line about what you make and who it is for.',
-  email: 'hello@example.com',
+  email: 'hello@fortless.net',
 }
 
 const features = [
