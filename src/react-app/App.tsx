@@ -1,66 +1,43 @@
-// src/App.tsx
+import './App.css'
 
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import cloudflareLogo from "./assets/Cloudflare_Logo.svg";
-import honoLogo from "./assets/hono.svg";
-import "./App.css";
-
-function App() {
-	const [count, setCount] = useState(0);
-	const [name, setName] = useState("unknown");
-
-	return (
-		<>
-			<div>
-				<a href="https://vite.dev" target="_blank">
-					<img src={viteLogo} className="logo" alt="Vite logo" />
-				</a>
-				<a href="https://react.dev" target="_blank">
-					<img src={reactLogo} className="logo react" alt="React logo" />
-				</a>
-				<a href="https://hono.dev/" target="_blank">
-					<img src={honoLogo} className="logo cloudflare" alt="Hono logo" />
-				</a>
-				<a href="https://workers.cloudflare.com/" target="_blank">
-					<img
-						src={cloudflareLogo}
-						className="logo cloudflare"
-						alt="Cloudflare logo"
-					/>
-				</a>
-			</div>
-			<h1>Vite + React + Hono + Cloudflare</h1>
-			<div className="card">
-				<button
-					onClick={() => setCount((count) => count + 1)}
-					aria-label="increment"
-				>
-					count is {count}
-				</button>
-				<p>
-					Edit <code>src/App.tsx</code> and save to test HMR
-				</p>
-			</div>
-			<div className="card">
-				<button
-					onClick={() => {
-						fetch("/api/")
-							.then((res) => res.json() as Promise<{ name: string }>)
-							.then((data) => setName(data.name));
-					}}
-					aria-label="get name"
-				>
-					Name from API is: {name}
-				</button>
-				<p>
-					Edit <code>worker/index.ts</code> to change the name
-				</p>
-			</div>
-			<p className="read-the-docs">Click on the logos to learn more</p>
-		</>
-	);
+// Change these to match your site
+const site = {
+  name: 'My site',
+  headline: 'Something useful is being built here.',
+  intro: 'A short line about what you make and who it is for.',
+  email: 'hello@example.com',
 }
 
-export default App;
+const features = [
+  { title: 'Fast', text: 'Served from Cloudflare’s network, close to your visitors.' },
+  { title: 'Simple', text: 'Say what your product does in one plain sentence.' },
+  { title: 'Reliable', text: 'Tell people why they can count on it.' },
+]
+
+export default function App() {
+  return (
+    <div className="page">
+      <header>
+        <strong>{site.name}</strong>
+        <a href={`mailto:${site.email}`}>Contact</a>
+      </header>
+
+      <main>
+        <h1>{site.headline}</h1>
+        <p className="intro">{site.intro}</p>
+        <a className="button" href={`mailto:${site.email}`}>Email us</a>
+
+        <dl>
+          {features.map((f) => (
+            <div key={f.title}>
+              <dt>{f.title}</dt>
+              <dd>{f.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </main>
+
+      <footer>© {new Date().getFullYear()} {site.name}</footer>
+    </div>
+  )
+}
